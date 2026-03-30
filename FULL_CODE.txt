@@ -1,0 +1,1805 @@
+====================================================================================================
+FILE: index.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div class="page-title">
+        <h1>Dashboard</h1>
+        <p>Track sales performance, alerts, and profits</p>
+      </div>
+      <section class="card-grid">
+        <div class="card"><h3>Total Products</h3><div class="value" id="totalProducts">0</div></div>
+        <div class="card"><h3>Sales Today</h3><div class="value" id="salesToday">$0.00</div></div>
+        <div class="card"><h3>Low Stock Alerts</h3><div class="value" id="lowStockCount">0</div></div>
+        <div class="card"><h3>Profit Today</h3><div class="value" id="profitToday">$0.00</div></div>
+      </section>
+      <section class="content-grid">
+        <div class="panel">
+          <h3>Sales Trend</h3>
+          <div style="height: 280px;"><canvas id="salesChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3>Profit Chart</h3>
+          <div style="height: 280px;"><canvas id="profitChart"></canvas></div>
+        </div>
+      </section>
+      <section class="panel" style="margin-top: 14px;">
+        <h3>Low Stock Items</h3>
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Stock</th><th>Category</th></tr>
+          </thead>
+          <tbody id="lowStockList"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: products.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Products</title>
+  <link rel='stylesheet' href='assets/css/styles.css'>
+</head>
+<body data-page="products">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="page-title">
+        <h1>Products</h1>
+        <p>Manage inventory items, pricing, and stock levels</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <h3>Product Catalog</h3>
+          <button id="addProductBtn" type="button" class="btn-primary">Add Product</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Cost</th>
+              <th>Stock</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src='assets/js/data.js'></script>
+  <script src='assets/js/app.js'></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: suppliers.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Suppliers</title>
+  <link rel='stylesheet' href='assets/css/styles.css'>
+</head>
+<body data-page="suppliers">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="page-title">
+        <h1>Suppliers</h1>
+        <p>Track vendor contacts, balances, and supply performance</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <h3>Supplier Directory</h3>
+          <button id="addSupplierBtn" type="button" class="btn-primary">Add Supplier</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Supplier</th>
+              <th>Contact</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Address</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="suppliersTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src='assets/js/data.js'></script>
+  <script src='assets/js/app.js'></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: billing.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Billing</title>
+  <link rel='stylesheet' href='assets/css/styles.css'>
+</head>
+<body data-page="billing">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="page-title">
+        <h1>Billing</h1>
+        <p>Create customer bills, manage line items, and calculate totals</p>
+      </div>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <h3>Bill Details</h3>
+        <div class="form-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;">
+          <div>
+            <label for="productSelect">Product</label>
+            <select id="productSelect"></select>
+          </div>
+          <div>
+            <label for="quantityInput">Quantity</label>
+            <input id="quantityInput" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label for="billingDate">Billing Date</label>
+            <input id="billingDate" type="date" />
+          </div>
+          <button id="addLineBtn" type="button">Add Line</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Bill Items</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="billItemsBody"></tbody>
+        </table>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <strong>Grand Total: <span id="grandTotal">$0.00</span></strong>
+          <button id="generateInvoiceBtn" type="button">Generate Invoice</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src='assets/js/data.js'></script>
+  <script src='assets/js/app.js'></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: reports.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Reports</title>
+  <link rel='stylesheet' href='assets/css/styles.css'>
+</head>
+<body data-page="reports">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="page-title">
+        <h1>Reports</h1>
+        <p>Analyze sales trends, revenue, costs, and profitability</p>
+      </div>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <h3>Filter Range</h3>
+        <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;">
+          <div>
+            <label for="startDate">Start Date</label>
+            <input id="startDate" type="date" />
+          </div>
+          <div>
+            <label for="endDate">End Date</label>
+            <input id="endDate" type="date" />
+          </div>
+          <button id="applyFilterBtn" type="button">Apply Filter</button>
+        </div>
+      </section>
+
+      <section class="card-grid" style="margin-bottom:14px;">
+        <div class="card"><h3>Revenue</h3><div class="value" id="reportRevenue">$0.00</div></div>
+        <div class="card"><h3>Cost</h3><div class="value" id="reportCost">$0.00</div></div>
+        <div class="card"><h3>Profit</h3><div class="value" id="reportProfit">$0.00</div></div>
+      </section>
+
+      <section class="panel">
+        <h3>Sales Report</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Invoice</th>
+              <th>Items</th>
+              <th>Revenue</th>
+              <th>Cost</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody id="salesReportBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src='assets/js/data.js'></script>
+  <script src='assets/js/app.js'></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: invoice.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Invoice</title>
+  <link rel='stylesheet' href='assets/css/styles.css'>
+</head>
+<body data-page="invoice">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="page-title">
+        <h1>Invoice</h1>
+        <p>Review bill details and prepare printable customer invoices</p>
+      </div>
+
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h3 id="shopName">Business Billing Store</h3>
+            <p>Thank you for your purchase.</p>
+          </div>
+          <div style="text-align:right;">
+            <p><strong>Invoice #:</strong> <span id="invoiceNumber">-</span></p>
+            <p><strong>Date:</strong> <span id="invoiceDate">-</span></p>
+          </div>
+        </div>
+
+        <table style="margin-top:12px;">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceItems"></tbody>
+        </table>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <strong>Invoice Total: <span id="invoiceTotal">$0.00</span></strong>
+          <button id="printInvoiceBtn" type="button">Print Invoice</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src='assets/js/data.js'></script>
+  <script src='assets/js/app.js'></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: settings.html
+====================================================================================================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Billing - Settings</title>
+  <link rel='stylesheet' href='assets/css/styles.css'>
+</head>
+<body data-page="settings">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Business Billing</div>
+      <ul>
+        <li><a href="index.html" data-nav="dashboard">Dashboard</a></li>
+        <li><a href="products.html" data-nav="products">Products</a></li>
+        <li><a href="suppliers.html" data-nav="suppliers">Suppliers</a></li>
+        <li><a href="billing.html" data-nav="billing">Billing</a></li>
+        <li><a href="reports.html" data-nav="reports">Sales Report</a></li>
+        <li><a href="invoice.html" data-nav="invoice">Invoice View</a></li>
+        <li><a href="settings.html" data-nav="settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="page-title">
+        <h1>Settings</h1>
+        <p>Manage demo data, import/export JSON, and reset application state</p>
+      </div>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <h3>Quick Controls</h3>
+        <p class="muted" style="margin-bottom:8px;">Shop Name: <strong id="shopNameValue"></strong></p>
+        <p class="muted" id="settingsInfo" style="margin-bottom:12px;"></p>
+        <div class="toolbar" style="margin-bottom:0;">
+          <div class="left">
+            <button id="resetDataBtn" class="btn-danger" type="button">Reset All Data</button>
+          </div>
+          <div class="right">
+            <button id="loadCurrentBtn" class="btn-muted" type="button">Load Current Data</button>
+            <button id="exportDataBtn" class="btn-primary" type="button">Export JSON</button>
+            <button id="importDataBtn" class="btn-primary" type="button">Import JSON</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <h3>Dataset Presets</h3>
+        <p class="muted" style="margin-bottom:10px;">Apply ready-made demo data for Small, Medium, or Large business setup.</p>
+        <div class="toolbar" style="margin-bottom:0;">
+          <div class="left">
+            <button id="presetSmallBtn" class="btn-muted" type="button">Small Business</button>
+            <button id="presetMediumBtn" class="btn-muted" type="button">Medium Business</button>
+            <button id="presetLargeBtn" class="btn-muted" type="button">Large Business</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <h3>Visual Seed Editor</h3>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div>
+            <label for="settingsShopNameInput">Shop Name</label>
+            <input id="settingsShopNameInput" type="text" />
+          </div>
+          <div style="display:flex;align-items:end;">
+            <button id="saveShopSeedBtn" class="btn-primary" type="button" style="width:100%;">Save Shop Name</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <div class="panel-header">
+          <h3>Products Bulk Editor</h3>
+          <div class="actions">
+            <button id="settingsAddProductRow" class="btn-muted" type="button">Add Row</button>
+            <button id="settingsSaveProducts" class="btn-primary" type="button">Save Products</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Price</th><th>Cost</th><th>Stock</th><th>Action</th></tr>
+          </thead>
+          <tbody id="settingsProductsBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel" style="margin-bottom:14px;">
+        <div class="panel-header">
+          <h3>Suppliers Bulk Editor</h3>
+          <div class="actions">
+            <button id="settingsAddSupplierRow" class="btn-muted" type="button">Add Row</button>
+            <button id="settingsSaveSuppliers" class="btn-primary" type="button">Save Suppliers</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>City</th><th>Action</th></tr>
+          </thead>
+          <tbody id="settingsSuppliersBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h3>JSON Data Editor</h3>
+        <textarea id="dataJsonBox" rows="16" style="width:100%;" placeholder='{"shopName":"My Shop","products":[],"suppliers":[],"sales":[]}'></textarea>
+      </section>
+    </main>
+  </div>
+
+  <script src='assets/js/data.js'></script>
+  <script src='assets/js/app.js'></script>
+</body>
+</html>
+
+
+====================================================================================================
+FILE: assets/css/styles.css
+====================================================================================================
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap");
+
+:root {
+  --primary: #4b8dff;
+  --primary-dark: #3a73d1;
+  --bg: #0a1020;
+  --bg-elevated: #101a33;
+  --text: #e9f0ff;
+  --muted: #9db0d8;
+  --card: rgba(19, 31, 61, 0.72);
+  --danger: #ff5b73;
+  --success: #25c97a;
+  --border: #253559;
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --primary: #1f6feb;
+  --primary-dark: #1457bc;
+  --bg: #f3f7ff;
+  --bg-elevated: #ffffff;
+  --text: #1b2a4a;
+  --muted: #6b7a99;
+  --card: rgba(255, 255, 255, 0.85);
+  --danger: #d7263d;
+  --success: #1c9c5f;
+  --border: #dfe8ff;
+  --shadow: 0 8px 24px rgba(19, 58, 131, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Manrope", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top right, #1a2a52 0%, var(--bg) 42%);
+  color: var(--text);
+}
+
+.layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(14, 24, 48, 0.88), rgba(23, 39, 74, 0.82));
+  border-right: 1px solid rgba(139, 174, 255, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin-bottom: 22px;
+}
+
+.sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  opacity: 0.95;
+  padding: 11px 12px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(75, 141, 255, 0.2);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.main {
+  padding: 28px;
+}
+
+.page-title {
+  margin-bottom: 18px;
+}
+
+.page-title h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.65rem;
+  margin-bottom: 4px;
+}
+
+.page-title p {
+  color: var(--muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+}
+
+.card:hover,
+.panel:hover,
+.invoice-box:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.card h3 {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 14px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toolbar .left,
+.toolbar .right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input,
+select,
+button,
+textarea {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-muted {
+  background: rgba(75, 141, 255, 0.18);
+  color: #cfe0ff;
+}
+
+.btn-danger {
+  background: rgba(255, 91, 115, 0.2);
+  color: var(--danger);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+thead {
+  background: rgba(75, 141, 255, 0.14);
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(75, 141, 255, 0.08);
+}
+
+th {
+  font-size: 0.9rem;
+  color: #bed0f3;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-success {
+  background: #e6fff2;
+  color: var(--success);
+}
+
+.badge-danger {
+  background: #ffe7eb;
+  color: var(--danger);
+}
+
+.low-stock {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px;
+}
+
+.panel h3 {
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.invoice-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  max-width: 900px;
+}
+
+.invoice-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.invoice-total {
+  text-align: right;
+  margin-top: 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.theme-toggle-wrap {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.theme-toggle-btn {
+  width: 100%;
+  background: rgba(75, 141, 255, 0.2);
+  color: #e7efff;
+  border: 1px solid rgba(125, 166, 255, 0.35);
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(75, 141, 255, 0.3);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  background-color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 11, 24, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.modal {
+  width: min(540px, 100%);
+  background: linear-gradient(160deg, rgba(28, 42, 78, 0.9), rgba(17, 26, 51, 0.95));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+[data-theme="light"] .modal {
+  background: #ffffff;
+}
+
+.modal h3 {
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.modal .form-grid {
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 992px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    height: auto;
+    position: relative;
+  }
+
+  .sidebar ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+====================================================================================================
+FILE: assets/js/data.js
+====================================================================================================
+const DATA = {
+  shopName: "BlueMart Traders",
+  products: [
+    { id: 1, name: "Wireless Mouse", category: "Electronics", stock: 14, price: 18, cost: 10 },
+    { id: 2, name: "Notebook A5", category: "Stationery", stock: 46, price: 4, cost: 2 },
+    { id: 3, name: "LED Bulb 12W", category: "Electrical", stock: 7, price: 6, cost: 3.5 },
+    { id: 4, name: "Water Bottle 1L", category: "Home", stock: 3, price: 9, cost: 5.2 },
+    { id: 5, name: "USB Cable Type-C", category: "Electronics", stock: 22, price: 7, cost: 3.8 }
+  ],
+  suppliers: [
+    { id: 1, name: "TechSupply Co.", contact: "+91-9000001001", city: "Delhi", email: "sales@techsupply.com" },
+    { id: 2, name: "PaperHouse Ltd.", contact: "+91-9000001002", city: "Mumbai", email: "support@paperhouse.com" },
+    { id: 3, name: "ElectroPlus", contact: "+91-9000001003", city: "Pune", email: "info@electroplus.com" }
+  ],
+  sales: [
+    { id: 1001, date: "2026-03-30", items: [{ productId: 1, qty: 2 }, { productId: 5, qty: 1 }] },
+    { id: 1002, date: "2026-03-30", items: [{ productId: 2, qty: 8 }, { productId: 4, qty: 1 }] },
+    { id: 1003, date: "2026-03-29", items: [{ productId: 3, qty: 4 }] },
+    { id: 1004, date: "2026-03-28", items: [{ productId: 1, qty: 1 }, { productId: 2, qty: 4 }] }
+  ]
+};
+
+const STORAGE_KEYS = {
+  products: "inventory_products",
+  suppliers: "inventory_suppliers",
+  sales: "inventory_sales",
+  latestInvoice: "inventory_latest_invoice",
+  shopName: "inventory_shop_name"
+};
+
+function loadData() {
+  const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || "null") || DATA.products;
+  const suppliers = JSON.parse(localStorage.getItem(STORAGE_KEYS.suppliers) || "null") || DATA.suppliers;
+  const sales = JSON.parse(localStorage.getItem(STORAGE_KEYS.sales) || "null") || DATA.sales;
+  return { products, suppliers, sales };
+}
+
+function saveData({ products, suppliers, sales }) {
+  localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+  localStorage.setItem(STORAGE_KEYS.suppliers, JSON.stringify(suppliers));
+  localStorage.setItem(STORAGE_KEYS.sales, JSON.stringify(sales));
+}
+
+function getShopName() {
+  return localStorage.getItem(STORAGE_KEYS.shopName) || DATA.shopName;
+}
+
+function setShopName(name) {
+  localStorage.setItem(STORAGE_KEYS.shopName, name || DATA.shopName);
+}
+
+function resetAllData() {
+  localStorage.removeItem(STORAGE_KEYS.products);
+  localStorage.removeItem(STORAGE_KEYS.suppliers);
+  localStorage.removeItem(STORAGE_KEYS.sales);
+  localStorage.removeItem(STORAGE_KEYS.latestInvoice);
+  localStorage.removeItem(STORAGE_KEYS.shopName);
+}
+
+function money(value) {
+  return "$" + Number(value).toFixed(2);
+}
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+
+====================================================================================================
+FILE: assets/js/app.js
+====================================================================================================
+const THEME_KEY = "inventory_theme";
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+}
+
+function setupThemeToggle() {
+  const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+  applyTheme(savedTheme);
+  const sidebar = document.querySelector(".sidebar");
+  if (!sidebar) return;
+
+  const wrap = document.createElement("div");
+  wrap.className = "theme-toggle-wrap";
+  wrap.innerHTML = `<button class="theme-toggle-btn" id="themeToggleBtn"></button>`;
+  sidebar.appendChild(wrap);
+
+  const btn = document.getElementById("themeToggleBtn");
+  const setLabel = () => {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    btn.textContent = currentTheme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme";
+  };
+
+  btn.onclick = () => {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, nextTheme);
+    applyTheme(nextTheme);
+    setLabel();
+  };
+
+  setLabel();
+}
+
+function setActiveNav() {
+  const page = document.body.dataset.page;
+  document.querySelectorAll("[data-nav]").forEach((link) => {
+    if (link.dataset.nav === page) link.classList.add("active");
+  });
+}
+
+function setupButtonRipples() {
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+    const ripple = document.createElement("span");
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    ripple.className = "ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 650);
+  });
+}
+
+function calcSaleMetrics(sale, products) {
+  let revenue = 0;
+  let cost = 0;
+  sale.items.forEach((item) => {
+    const product = products.find((p) => p.id === item.productId);
+    if (!product) return;
+    revenue += product.price * item.qty;
+    cost += product.cost * item.qty;
+  });
+  return { revenue, cost, profit: revenue - cost };
+}
+
+function animateCounter(element, targetValue, formatter) {
+  const duration = 800;
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const value = targetValue * progress;
+    element.textContent = formatter(value);
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function renderDashboard() {
+  const { products, sales } = loadData();
+  const today = todayISO();
+  const todaysSales = sales.filter((s) => s.date === today);
+  const lowStock = products.filter((p) => p.stock <= 5);
+
+  const totals = todaysSales.reduce(
+    (acc, sale) => {
+      const result = calcSaleMetrics(sale, products);
+      acc.revenue += result.revenue;
+      acc.profit += result.profit;
+      return acc;
+    },
+    { revenue: 0, profit: 0 }
+  );
+
+  animateCounter(document.getElementById("totalProducts"), products.length, (v) => Math.round(v).toString());
+  animateCounter(document.getElementById("salesToday"), totals.revenue, (v) => money(v));
+  animateCounter(document.getElementById("lowStockCount"), lowStock.length, (v) => Math.round(v).toString());
+  animateCounter(document.getElementById("profitToday"), totals.profit, (v) => money(v));
+
+  const alertBody = document.getElementById("lowStockList");
+  alertBody.innerHTML = "";
+  lowStock.forEach((p) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${p.name}</td><td class="low-stock">${p.stock}</td><td>${p.category}</td>`;
+    alertBody.appendChild(row);
+  });
+  if (lowStock.length === 0) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="3">No low stock alerts.</td>`;
+    alertBody.appendChild(row);
+  }
+
+  renderDashboardCharts(sales, products);
+}
+
+function renderDashboardCharts(sales, products) {
+  const css = getComputedStyle(document.documentElement);
+  const primary = css.getPropertyValue("--primary").trim() || "#1f6feb";
+  const primaryDark = css.getPropertyValue("--primary-dark").trim() || "#1457bc";
+
+  const byDate = {};
+  sales.forEach((sale) => {
+    const m = calcSaleMetrics(sale, products);
+    if (!byDate[sale.date]) byDate[sale.date] = { revenue: 0, profit: 0 };
+    byDate[sale.date].revenue += m.revenue;
+    byDate[sale.date].profit += m.profit;
+  });
+
+  const labels = Object.keys(byDate).sort();
+  const revenue = labels.map((d) => Number(byDate[d].revenue.toFixed(2)));
+  const profit = labels.map((d) => Number(byDate[d].profit.toFixed(2)));
+
+  const salesChart = document.getElementById("salesChart");
+  const profitChart = document.getElementById("profitChart");
+  if (!salesChart || !profitChart || typeof Chart === "undefined") return;
+
+  new Chart(salesChart, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [{ label: "Revenue", data: revenue, borderColor: primary, backgroundColor: "rgba(75,141,255,0.22)", fill: true, tension: 0.35 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+
+  new Chart(profitChart, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{ label: "Profit", data: profit, backgroundColor: primaryDark }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+}
+
+function openFormModal(config) {
+  const overlay = document.createElement("div");
+  overlay.className = "modal-overlay";
+  const fieldsHtml = config.fields
+    .map(
+      (field) => `
+        <div>
+          <label for="modal_${field.key}">${field.label}</label>
+          <input id="modal_${field.key}" type="${field.type || "text"}" ${field.min !== undefined ? `min="${field.min}"` : ""} value="${field.value || ""}" />
+        </div>`
+    )
+    .join("");
+  overlay.innerHTML = `
+    <div class="modal">
+      <h3>${config.title}</h3>
+      <div class="form-grid">${fieldsHtml}</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-muted" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="modalSaveBtn">${config.submitText || "Save"}</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  function closeModal() {
+    overlay.remove();
+  }
+
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) closeModal();
+  });
+
+  return new Promise((resolve) => {
+    document.getElementById("modalCancelBtn").onclick = () => {
+      closeModal();
+      resolve(null);
+    };
+    document.getElementById("modalSaveBtn").onclick = () => {
+      const values = {};
+      config.fields.forEach((field) => {
+        const value = document.getElementById(`modal_${field.key}`).value.trim();
+        values[field.key] = field.type === "number" ? Number(value || 0) : value;
+      });
+      closeModal();
+      resolve(values);
+    };
+  });
+}
+
+function renderProducts() {
+  const state = loadData();
+  const tbody = document.getElementById("productsTableBody");
+  tbody.innerHTML = "";
+  state.products.forEach((p) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${p.name}</td>
+      <td>${p.category}</td>
+      <td>${money(p.price)}</td>
+      <td>${money(p.cost)}</td>
+      <td class="${p.stock <= 5 ? "low-stock" : ""}">${p.stock}</td>
+      <td>
+        <span class="badge ${p.stock <= 5 ? "badge-danger" : "badge-success"}">${p.stock <= 5 ? "Low Stock" : "In Stock"}</span>
+        <div class="actions" style="margin-top:8px;">
+          <button class="btn-muted" data-edit-product="${p.id}">Edit</button>
+          <button class="btn-danger" data-delete-product="${p.id}">Delete</button>
+        </div>
+      </td>`;
+    tbody.appendChild(row);
+  });
+
+  document.getElementById("addProductBtn").onclick = async () => {
+    const values = await openFormModal({
+      title: "Add Product",
+      submitText: "Add",
+      fields: [
+        { key: "name", label: "Product Name" },
+        { key: "category", label: "Category", value: "General" },
+        { key: "price", label: "Selling Price", type: "number", min: 0 },
+        { key: "cost", label: "Cost Price", type: "number", min: 0 },
+        { key: "stock", label: "Stock", type: "number", min: 0 }
+      ]
+    });
+    if (!values || !values.name) return;
+    const newId = Math.max(0, ...state.products.map((x) => x.id)) + 1;
+    state.products.push({ id: newId, ...values });
+    saveData(state);
+    renderProducts();
+  };
+
+  tbody.querySelectorAll("[data-delete-product]").forEach((btn) => {
+    btn.onclick = () => {
+      const id = Number(btn.dataset.deleteProduct);
+      state.products = state.products.filter((p) => p.id !== id);
+      saveData(state);
+      renderProducts();
+    };
+  });
+
+  tbody.querySelectorAll("[data-edit-product]").forEach((btn) => {
+    btn.onclick = async () => {
+      const id = Number(btn.dataset.editProduct);
+      const product = state.products.find((p) => p.id === id);
+      if (!product) return;
+      const values = await openFormModal({
+        title: "Edit Product",
+        submitText: "Update",
+        fields: [
+          { key: "name", label: "Product Name", value: product.name },
+          { key: "category", label: "Category", value: product.category },
+          { key: "price", label: "Selling Price", type: "number", min: 0, value: product.price },
+          { key: "cost", label: "Cost Price", type: "number", min: 0, value: product.cost },
+          { key: "stock", label: "Stock", type: "number", min: 0, value: product.stock }
+        ]
+      });
+      if (!values || !values.name) return;
+      Object.assign(product, values);
+      saveData(state);
+      renderProducts();
+    };
+  });
+}
+
+function renderSuppliers() {
+  const state = loadData();
+  const tbody = document.getElementById("suppliersTableBody");
+  tbody.innerHTML = "";
+  state.suppliers.forEach((s) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${s.name}</td>
+      <td>${s.contactPerson || "-"}</td>
+      <td>${s.contact}</td>
+      <td>${s.email}</td>
+      <td>${s.city}</td>
+      <td>
+        <span class="badge badge-success">Active</span>
+        <div class="actions" style="margin-top:8px;">
+          <button class="btn-muted" data-edit-supplier="${s.id}">Edit</button>
+          <button class="btn-danger" data-delete-supplier="${s.id}">Delete</button>
+        </div>
+      </td>`;
+    tbody.appendChild(row);
+  });
+
+  document.getElementById("addSupplierBtn").onclick = async () => {
+    const values = await openFormModal({
+      title: "Add Supplier",
+      submitText: "Add",
+      fields: [
+        { key: "name", label: "Supplier Name" },
+        { key: "contactPerson", label: "Contact Person" },
+        { key: "contact", label: "Phone" },
+        { key: "email", label: "Email", type: "email" },
+        { key: "city", label: "Address / City" }
+      ]
+    });
+    if (!values || !values.name) return;
+    const newId = Math.max(0, ...state.suppliers.map((x) => x.id)) + 1;
+    state.suppliers.push({ id: newId, ...values });
+    saveData(state);
+    renderSuppliers();
+  };
+
+  tbody.querySelectorAll("[data-delete-supplier]").forEach((btn) => {
+    btn.onclick = () => {
+      const id = Number(btn.dataset.deleteSupplier);
+      state.suppliers = state.suppliers.filter((s) => s.id !== id);
+      saveData(state);
+      renderSuppliers();
+    };
+  });
+
+  tbody.querySelectorAll("[data-edit-supplier]").forEach((btn) => {
+    btn.onclick = async () => {
+      const id = Number(btn.dataset.editSupplier);
+      const supplier = state.suppliers.find((s) => s.id === id);
+      if (!supplier) return;
+      const values = await openFormModal({
+        title: "Edit Supplier",
+        submitText: "Update",
+        fields: [
+          { key: "name", label: "Supplier Name", value: supplier.name },
+          { key: "contactPerson", label: "Contact Person", value: supplier.contactPerson || "" },
+          { key: "contact", label: "Phone", value: supplier.contact },
+          { key: "email", label: "Email", type: "email", value: supplier.email },
+          { key: "city", label: "Address / City", value: supplier.city }
+        ]
+      });
+      if (!values || !values.name) return;
+      Object.assign(supplier, values);
+      saveData(state);
+      renderSuppliers();
+    };
+  });
+}
+
+function renderBilling() {
+  const state = loadData();
+  const productSelect = document.getElementById("productSelect");
+  const qtyInput = document.getElementById("quantityInput");
+  const addLineBtn = document.getElementById("addLineBtn");
+  const itemsBody = document.getElementById("billItemsBody");
+  const grandTotalEl = document.getElementById("grandTotal");
+  const generateBtn = document.getElementById("generateInvoiceBtn");
+  const billingDate = document.getElementById("billingDate");
+  billingDate.value = todayISO();
+
+  const currentItems = [];
+  productSelect.innerHTML = `<option value="">Select Product</option>`;
+  state.products.forEach((p) => {
+    const opt = document.createElement("option");
+    opt.value = String(p.id);
+    opt.textContent = `${p.name} (${money(p.price)})`;
+    productSelect.appendChild(opt);
+  });
+
+  function drawBillItems() {
+    itemsBody.innerHTML = "";
+    let total = 0;
+    currentItems.forEach((entry, index) => {
+      const lineTotal = entry.qty * entry.product.price;
+      total += lineTotal;
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${entry.product.name}</td>
+        <td>${entry.qty}</td>
+        <td>${money(entry.product.price)}</td>
+        <td>${money(lineTotal)}</td>
+        <td><button class="btn-danger" data-remove-line="${index}">Remove</button></td>`;
+      itemsBody.appendChild(row);
+    });
+    grandTotalEl.textContent = money(total);
+    itemsBody.querySelectorAll("[data-remove-line]").forEach((btn) => {
+      btn.onclick = () => {
+        currentItems.splice(Number(btn.dataset.removeLine), 1);
+        drawBillItems();
+      };
+    });
+  }
+
+  addLineBtn.onclick = () => {
+    const productId = Number(productSelect.value);
+    const qty = Number(qtyInput.value);
+    if (!productId || qty <= 0) return;
+    const product = state.products.find((p) => p.id === productId);
+    if (!product) return;
+    currentItems.push({ product, qty });
+    drawBillItems();
+    qtyInput.value = "1";
+    productSelect.value = "";
+  };
+
+  generateBtn.onclick = () => {
+    if (currentItems.length === 0) {
+      alert("Please add at least one product.");
+      return;
+    }
+    const id = Math.max(1000, ...state.sales.map((s) => s.id)) + 1;
+    const date = billingDate.value || todayISO();
+    const items = currentItems.map((entry) => ({ productId: entry.product.id, qty: entry.qty }));
+    state.sales.push({ id, date, items });
+
+    currentItems.forEach((entry) => {
+      const p = state.products.find((x) => x.id === entry.product.id);
+      if (p) p.stock = Math.max(0, p.stock - entry.qty);
+    });
+
+    saveData(state);
+    localStorage.setItem(
+      STORAGE_KEYS.latestInvoice,
+      JSON.stringify({
+        id,
+        date,
+        shopName: getShopName(),
+        items: currentItems.map((entry) => ({
+          name: entry.product.name,
+          qty: entry.qty,
+          price: entry.product.price,
+          lineTotal: entry.product.price * entry.qty
+        }))
+      })
+    );
+    window.location.href = "invoice.html";
+  };
+}
+
+function renderReports() {
+  const state = loadData();
+  const startInput = document.getElementById("startDate");
+  const endInput = document.getElementById("endDate");
+  const tbody = document.getElementById("salesReportBody");
+  const revEl = document.getElementById("reportRevenue");
+  const costEl = document.getElementById("reportCost");
+  const profitEl = document.getElementById("reportProfit");
+
+  startInput.value = "2026-03-01";
+  endInput.value = todayISO();
+
+  function applyFilter() {
+    const start = startInput.value;
+    const end = endInput.value;
+    const filtered = state.sales.filter((s) => (!start || s.date >= start) && (!end || s.date <= end));
+    tbody.innerHTML = "";
+    let totalRev = 0;
+    let totalCost = 0;
+    filtered.forEach((sale) => {
+      const m = calcSaleMetrics(sale, state.products);
+      totalRev += m.revenue;
+      totalCost += m.cost;
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${sale.id}</td><td>${sale.date}</td><td>${money(m.revenue)}</td><td>${money(m.cost)}</td><td>${money(m.profit)}</td>`;
+      tbody.appendChild(row);
+    });
+    if (filtered.length === 0) {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td colspan="5">No sales found in selected range.</td>`;
+      tbody.appendChild(row);
+    }
+    revEl.textContent = money(totalRev);
+    costEl.textContent = money(totalCost);
+    profitEl.textContent = money(totalRev - totalCost);
+  }
+
+  document.getElementById("applyFilterBtn").onclick = applyFilter;
+  applyFilter();
+}
+
+function renderInvoice() {
+  const invoiceData = JSON.parse(localStorage.getItem(STORAGE_KEYS.latestInvoice) || "null");
+  const shopEl = document.getElementById("shopName");
+  const invNumEl = document.getElementById("invoiceNumber");
+  const invDateEl = document.getElementById("invoiceDate");
+  const body = document.getElementById("invoiceItems");
+  const totalEl = document.getElementById("invoiceTotal");
+
+  shopEl.textContent = getShopName();
+  if (!invoiceData) {
+    body.innerHTML = `<tr><td colspan="4">No invoice generated yet. Go to Billing page to generate one.</td></tr>`;
+    invNumEl.textContent = "N/A";
+    invDateEl.textContent = todayISO();
+    totalEl.textContent = money(0);
+    return;
+  }
+
+  invNumEl.textContent = String(invoiceData.id);
+  invDateEl.textContent = invoiceData.date;
+  body.innerHTML = "";
+  let total = 0;
+  invoiceData.items.forEach((item) => {
+    total += item.lineTotal;
+    const row = document.createElement("tr");
+    row.innerHTML = `<td>${item.name}</td><td>${item.qty}</td><td>${money(item.price)}</td><td>${money(item.lineTotal)}</td>`;
+    body.appendChild(row);
+  });
+  totalEl.textContent = money(total);
+
+  document.getElementById("printInvoiceBtn").onclick = () => window.print();
+}
+
+function renderSettings() {
+  const data = loadData();
+  const dataBox = document.getElementById("dataJsonBox");
+  const info = document.getElementById("settingsInfo");
+  const shopNameValue = document.getElementById("shopNameValue");
+  const shopNameInput = document.getElementById("settingsShopNameInput");
+  const productsBody = document.getElementById("settingsProductsBody");
+  const suppliersBody = document.getElementById("settingsSuppliersBody");
+
+  function payload() {
+    return {
+      shopName: getShopName(),
+      products: data.products,
+      suppliers: data.suppliers,
+      sales: data.sales
+    };
+  }
+
+  function refreshSummary() {
+    shopNameValue.textContent = getShopName();
+    shopNameInput.value = getShopName();
+    info.textContent = `Products: ${data.products.length} | Suppliers: ${data.suppliers.length} | Sales: ${data.sales.length}`;
+  }
+
+  function renderProductsEditor() {
+    productsBody.innerHTML = "";
+    data.products.forEach((p, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><input data-field="name" value="${p.name || ""}" /></td>
+        <td><input data-field="category" value="${p.category || ""}" /></td>
+        <td><input data-field="price" type="number" min="0" value="${p.price || 0}" /></td>
+        <td><input data-field="cost" type="number" min="0" value="${p.cost || 0}" /></td>
+        <td><input data-field="stock" type="number" min="0" value="${p.stock || 0}" /></td>
+        <td><button class="btn-danger" data-remove-product="${index}" type="button">Remove</button></td>`;
+      productsBody.appendChild(row);
+    });
+    productsBody.querySelectorAll("[data-remove-product]").forEach((btn) => {
+      btn.onclick = () => {
+        data.products.splice(Number(btn.dataset.removeProduct), 1);
+        renderProductsEditor();
+        refreshSummary();
+      };
+    });
+  }
+
+  function renderSuppliersEditor() {
+    suppliersBody.innerHTML = "";
+    data.suppliers.forEach((s, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td><input data-field="name" value="${s.name || ""}" /></td>
+        <td><input data-field="contactPerson" value="${s.contactPerson || ""}" /></td>
+        <td><input data-field="contact" value="${s.contact || ""}" /></td>
+        <td><input data-field="email" type="email" value="${s.email || ""}" /></td>
+        <td><input data-field="city" value="${s.city || ""}" /></td>
+        <td><button class="btn-danger" data-remove-supplier="${index}" type="button">Remove</button></td>`;
+      suppliersBody.appendChild(row);
+    });
+    suppliersBody.querySelectorAll("[data-remove-supplier]").forEach((btn) => {
+      btn.onclick = () => {
+        data.suppliers.splice(Number(btn.dataset.removeSupplier), 1);
+        renderSuppliersEditor();
+        refreshSummary();
+      };
+    });
+  }
+
+  function readProductsEditor() {
+    const rows = Array.from(productsBody.querySelectorAll("tr"));
+    return rows
+      .map((row, idx) => {
+        const get = (field) => row.querySelector(`[data-field="${field}"]`).value.trim();
+        return {
+          id: idx + 1,
+          name: get("name"),
+          category: get("category") || "General",
+          price: Number(get("price") || 0),
+          cost: Number(get("cost") || 0),
+          stock: Number(get("stock") || 0)
+        };
+      })
+      .filter((p) => p.name);
+  }
+
+  function readSuppliersEditor() {
+    const rows = Array.from(suppliersBody.querySelectorAll("tr"));
+    return rows
+      .map((row, idx) => {
+        const get = (field) => row.querySelector(`[data-field="${field}"]`).value.trim();
+        return {
+          id: idx + 1,
+          name: get("name"),
+          contactPerson: get("contactPerson"),
+          contact: get("contact"),
+          email: get("email"),
+          city: get("city")
+        };
+      })
+      .filter((s) => s.name);
+  }
+
+  function buildPreset(type) {
+    const sizes = {
+      small: { products: 6, suppliers: 3, sales: 6, shop: "UrbanNest Mini Mart" },
+      medium: { products: 14, suppliers: 6, sales: 16, shop: "PrimeCart Wholesale" },
+      large: { products: 26, suppliers: 10, sales: 34, shop: "MetroMax Hyper Traders" }
+    }[type];
+    const categories = ["Electronics", "Home", "Stationery", "Groceries", "Personal Care"];
+    const products = Array.from({ length: sizes.products }, (_, i) => {
+      const price = 5 + i * 2;
+      const cost = Number((price * 0.62).toFixed(2));
+      return {
+        id: i + 1,
+        name: `Product ${i + 1}`,
+        category: categories[i % categories.length],
+        stock: 4 + ((i * 7) % 48),
+        price,
+        cost
+      };
+    });
+    const suppliers = Array.from({ length: sizes.suppliers }, (_, i) => ({
+      id: i + 1,
+      name: `Supplier ${i + 1}`,
+      contactPerson: `Manager ${i + 1}`,
+      contact: `+91-90000${(1000 + i).toString().slice(-4)}`,
+      email: `supplier${i + 1}@demo.com`,
+      city: ["Delhi", "Mumbai", "Pune", "Bengaluru", "Hyderabad"][i % 5]
+    }));
+    const sales = Array.from({ length: sizes.sales }, (_, i) => ({
+      id: 1001 + i,
+      date: new Date(Date.now() - (i % 10) * 86400000).toISOString().slice(0, 10),
+      items: [
+        { productId: (i % products.length) + 1, qty: 1 + (i % 4) },
+        { productId: ((i + 3) % products.length) + 1, qty: 1 + ((i + 1) % 3) }
+      ]
+    }));
+    return { shopName: sizes.shop, products, suppliers, sales };
+  }
+
+  function applyPreset(type) {
+    const preset = buildPreset(type);
+    data.products = preset.products;
+    data.suppliers = preset.suppliers;
+    data.sales = preset.sales;
+    setShopName(preset.shopName);
+    saveData(data);
+    renderProductsEditor();
+    renderSuppliersEditor();
+    refreshSummary();
+    dataBox.value = JSON.stringify(payload(), null, 2);
+    alert(`${type[0].toUpperCase() + type.slice(1)} preset applied.`);
+  }
+
+  document.getElementById("saveShopSeedBtn").onclick = () => {
+    const name = shopNameInput.value.trim();
+    if (!name) return;
+    setShopName(name);
+    refreshSummary();
+    alert("Shop name updated.");
+  };
+
+  document.getElementById("resetDataBtn").onclick = () => {
+    const ok = confirm("Reset all data to default demo values?");
+    if (!ok) return;
+    resetAllData();
+    location.reload();
+  };
+
+  document.getElementById("exportDataBtn").onclick = () => {
+    const text = JSON.stringify(payload(), null, 2);
+    dataBox.value = text;
+    const blob = new Blob([text], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "inventory-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  document.getElementById("importDataBtn").onclick = () => {
+    try {
+      const imported = JSON.parse(dataBox.value || "{}");
+      if (!Array.isArray(imported.products) || !Array.isArray(imported.suppliers) || !Array.isArray(imported.sales)) {
+        alert("Invalid JSON format.");
+        return;
+      }
+      saveData({
+        products: imported.products,
+        suppliers: imported.suppliers,
+        sales: imported.sales
+      });
+      if (imported.shopName) setShopName(imported.shopName);
+      alert("Data imported successfully.");
+      location.reload();
+    } catch (error) {
+      alert("Import failed. Please check JSON format.");
+    }
+  };
+
+  document.getElementById("loadCurrentBtn").onclick = () => {
+    dataBox.value = JSON.stringify(payload(), null, 2);
+  };
+
+  document.getElementById("settingsAddProductRow").onclick = () => {
+    data.products.push({ id: data.products.length + 1, name: "", category: "General", price: 0, cost: 0, stock: 0 });
+    renderProductsEditor();
+  };
+
+  document.getElementById("settingsSaveProducts").onclick = () => {
+    data.products = readProductsEditor();
+    saveData(data);
+    refreshSummary();
+    dataBox.value = JSON.stringify(payload(), null, 2);
+    alert("Products saved.");
+  };
+
+  document.getElementById("settingsAddSupplierRow").onclick = () => {
+    data.suppliers.push({ id: data.suppliers.length + 1, name: "", contactPerson: "", contact: "", email: "", city: "" });
+    renderSuppliersEditor();
+  };
+
+  document.getElementById("settingsSaveSuppliers").onclick = () => {
+    data.suppliers = readSuppliersEditor();
+    saveData(data);
+    refreshSummary();
+    dataBox.value = JSON.stringify(payload(), null, 2);
+    alert("Suppliers saved.");
+  };
+
+  document.getElementById("presetSmallBtn").onclick = () => applyPreset("small");
+  document.getElementById("presetMediumBtn").onclick = () => applyPreset("medium");
+  document.getElementById("presetLargeBtn").onclick = () => applyPreset("large");
+
+  renderProductsEditor();
+  renderSuppliersEditor();
+  dataBox.value = JSON.stringify(payload(), null, 2);
+  refreshSummary();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupThemeToggle();
+  setupButtonRipples();
+  setActiveNav();
+  const page = document.body.dataset.page;
+  if (page === "dashboard") renderDashboard();
+  if (page === "products") renderProducts();
+  if (page === "suppliers") renderSuppliers();
+  if (page === "billing") renderBilling();
+  if (page === "reports") renderReports();
+  if (page === "invoice") renderInvoice();
+  if (page === "settings") renderSettings();
+});
+
+
